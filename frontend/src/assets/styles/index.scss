@@ -1,0 +1,210 @@
+@import './variables.scss';
+@import './components.scss';
+@import './design-system.scss';
+
+// 全局样式重置和基础样式
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-size: var(--font-size-base);
+  line-height: 1.5;
+  color: var(--gray-1);
+  background-color: var(--background-color);
+}
+
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  
+  &:hover {
+    color: var(--primary-dark);
+  }
+}
+
+// 页面容器 - 严格控制内容宽度
+.page-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--spacing-base);
+  
+  @media (min-width: 768px) {
+    padding: 0 var(--spacing-lg);
+  }
+  
+  @media (min-width: 1024px) {
+    padding: 0 var(--spacing-xl);
+  }
+}
+
+// 页面标题
+.page-title {
+  font-size: var(--font-size-xxl);
+  font-weight: var(--font-weight-bold);
+  color: var(--gray-1);
+  margin: var(--spacing-xl) 0;
+  text-align: center;
+}
+
+// 页面副标题
+.page-subtitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--gray-2);
+  margin: var(--spacing-lg) 0;
+}
+
+// 分隔线
+.divider {
+  display: flex;
+  align-items: center;
+  margin: var(--spacing-xl) 0;
+  
+  &::before,
+  &::after {
+    content: '';
+    flex: 1;
+    border-bottom: var(--border-width) var(--border-style) var(--border-color);
+  }
+  
+  span {
+    padding: 0 var(--spacing-base);
+    color: var(--gray-3);
+    font-size: var(--font-size-sm);
+  }
+}
+
+// 空状态
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xxl);
+  text-align: center;
+  
+  .empty-icon {
+    font-size: 48px;
+    color: var(--gray-4);
+    margin-bottom: var(--spacing-lg);
+  }
+  
+  .empty-title {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-2);
+    margin: 0 0 var(--spacing-sm);
+  }
+  
+  .empty-description {
+    color: var(--gray-3);
+    margin: 0 0 var(--spacing-lg);
+  }
+}
+
+// 加载状态
+.loading-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-xxl);
+}
+
+// 响应式网格系统
+.grid {
+  display: grid;
+  gap: var(--spacing-lg);
+  
+  &.grid-cols-1 {
+    grid-template-columns: 1fr;
+  }
+  
+  &.grid-cols-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  &.grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  &.grid-cols-4 {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  
+  @media (max-width: 768px) {
+    &.grid-cols-2,
+    &.grid-cols-3,
+    &.grid-cols-4 {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+// 动画系统 - 严格控制入场动画
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn var(--transition-duration-slow) var(--transition-timing-function);
+}
+
+.animate-slide-up {
+  animation: slideUp var(--transition-duration-base) var(--transition-timing-function);
+}
+
+.animate-slide-down {
+  animation: slideDown var(--transition-duration-base) var(--transition-timing-function);
+}
+
+// 滚动条样式优化
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--gray-6);
+  border-radius: var(--border-radius-sm);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gray-4);
+  border-radius: var(--border-radius-sm);
+  
+  &:hover {
+    background: var(--gray-3);
+  }
+}

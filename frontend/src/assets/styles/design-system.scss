@@ -1,0 +1,450 @@
+// 偏执设计师的视觉设计系统
+// 这不是简单的美化，而是对用户体验的深度思考
+
+:root {
+  // 主色系 - 保持原有品牌色但优化饱和度和亮度
+  --primary-color: #FF6B4A;        // 主色保持不变
+  --primary-dark: #E55137;         // 深色优化，提高对比度
+  --primary-light: #FF8A65;        // 浅色保持不变
+  --primary-surface: #FFF3E0;      // 表面色保持不变
+  
+  // 辅助色 - 增强对比度和可访问性
+  --success-color: #2ECC71;        // 更鲜明的成功色
+  --warning-color: #F39C12;        // 更温暖的警告色
+  --error-color: #E74C3C;          // 更强烈的错误色
+  --info-color: #3498DB;           // 更清晰的信息色
+  
+  // 中性色 - 优化灰度层次
+  --black: #121212;                // 更纯正的黑色
+  --white: #FFFFFF;                // 纯白
+  --gray-1: #212121;               // 主要文字色
+  --gray-2: #424242;               // 次要文字色
+  --gray-3: #757575;               // 辅助文字色
+  --gray-4: #BDBDBD;               // 弱化文字色
+  --gray-5: #E0E0E0;               // 分割线色
+  --gray-6: #F5F5F5;               // 背景色
+  --gray-7: #FAFAFA;               // 卡片背景色
+  
+  // 背景色优化
+  --background-color: #F8F9FA;     // 背景色保持不变
+  --card-background: #FFFFFF;      // 卡片背景色保持不变
+  --card-background-hover: #FFFFFF; // 悬停时的卡片背景色
+  
+  // 字体系统 - 建立清晰的视觉层次
+  --font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: 12px;            // 辅助文字
+  --font-size-sm: 14px;            // 次要文字
+  --font-size-base: 16px;          // 正文文字
+  --font-size-lg: 18px;            // 标题文字
+  --font-size-xl: 20px;            // 小标题
+  --font-size-xxl: 24px;           // 标题
+  --font-size-xxxl: 32px;          // 大标题
+  --font-size-display: 40px;       // 展示标题
+  
+  // 字重系统 - 精确控制视觉层次
+  --font-weight-light: 300;        // 细体
+  --font-weight-normal: 400;       // 常规
+  --font-weight-medium: 500;       // 中等
+  --font-weight-semibold: 600;     // 半粗体
+  --font-weight-bold: 700;         // 粗体
+  --font-weight-black: 900;        // 黑体
+  
+  // 间距系统 - 基于8px网格的精确控制
+  --spacing-xxs: 4px;              // 微间距
+  --spacing-xs: 8px;               // 小间距
+  --spacing-sm: 12px;              // 小中间距
+  --spacing-base: 16px;            // 基础间距
+  --spacing-md: 20px;              // 中等间距
+  --spacing-lg: 24px;              // 大间距
+  --spacing-xl: 32px;              // 大中间距
+  --spacing-xxl: 40px;             // 超大间距
+  --spacing-xxxl: 48px;            // 超超大间距
+  
+  // 圆角系统 - 精确控制视觉感受
+  --border-radius-xs: 4px;         // 微圆角
+  --border-radius-sm: 8px;         // 小圆角
+  --border-radius-md: 12px;        // 中等圆角
+  --border-radius-lg: 16px;        // 大圆角
+  --border-radius-xl: 24px;        // 超大圆角
+  --border-radius-full: 9999px;    // 圆形
+  
+  // 阴影系统 - 建立深度层次
+  --box-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.08);     // 微投影
+  --box-shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.12);     // 小投影
+  --box-shadow-md: 0 4px 8px rgba(0, 0, 0, 0.16);     // 中等投影
+  --box-shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.20);    // 大投影
+  --box-shadow-xl: 0 16px 32px rgba(0, 0, 0, 0.24);   // 超大投影
+  --box-shadow-inset: inset 0 2px 4px rgba(0, 0, 0, 0.06); // 内阴影
+  
+  // 边框系统
+  --border-width: 1px;             // 标准边框宽度
+  --border-style: solid;           // 标准边框样式
+  --border-color: var(--gray-5);   // 标准边框颜色
+  
+  // 动画系统 - 精确控制动效感受
+  --transition-duration-fast: 0.15s;    // 快速动画
+  --transition-duration-base: 0.3s;     // 基础动画
+  --transition-duration-slow: 0.5s;     // 慢速动画
+  --transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1); // 标准缓动
+  --transition-timing-function-ease-out: cubic-bezier(0, 0, 0.2, 1); // 慢出缓动
+  --transition-timing-function-ease-in: cubic-bezier(0.4, 0, 1, 1);  // 慢入缓动
+  
+  // 断点系统 - 精确控制响应式
+  --breakpoint-xs: 480px;          // 超小屏
+  --breakpoint-sm: 768px;          // 小屏
+  --breakpoint-md: 1024px;         // 中屏
+  --breakpoint-lg: 1280px;         // 大屏
+  --breakpoint-xl: 1440px;         // 超大屏
+}
+
+// 严格的视觉层次系统 - 这不是可选项，而是必须遵守的规则
+.text-display { 
+  font-size: var(--font-size-display); 
+  font-weight: var(--font-weight-black);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.text-xxxl { 
+  font-size: var(--font-size-xxxl); 
+  font-weight: var(--font-weight-bold);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.text-xxl { 
+  font-size: var(--font-size-xxl); 
+  font-weight: var(--font-weight-bold);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.text-xl { 
+  font-size: var(--font-size-xl); 
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.35;
+}
+
+.text-lg { 
+  font-size: var(--font-size-lg); 
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.text-base { 
+  font-size: var(--font-size-base); 
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+.text-sm { 
+  font-size: var(--font-size-sm); 
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+.text-xs { 
+  font-size: var(--font-size-xs); 
+  font-weight: var(--font-weight-normal);
+  line-height: 1.5;
+}
+
+// 颜色应用系统 - 精确控制色彩语义
+.text-primary { color: var(--primary-color); }
+.text-success { color: var(--success-color); }
+.text-warning { color: var(--warning-color); }
+.text-error { color: var(--error-color); }
+.text-info { color: var(--info-color); }
+.text-primary-dark { color: var(--primary-dark); }
+.text-primary-light { color: var(--primary-light); }
+
+.text-gray-1 { color: var(--gray-1); }
+.text-gray-2 { color: var(--gray-2); }
+.text-gray-3 { color: var(--gray-3); }
+.text-gray-4 { color: var(--gray-4); }
+
+.bg-primary { background-color: var(--primary-color); }
+.bg-primary-dark { background-color: var(--primary-dark); }
+.bg-primary-light { background-color: var(--primary-light); }
+.bg-primary-surface { background-color: var(--primary-surface); }
+.bg-success { background-color: var(--success-color); }
+.bg-warning { background-color: var(--warning-color); }
+.bg-error { background-color: var(--error-color); }
+.bg-info { background-color: var(--info-color); }
+.bg-white { background-color: var(--white); }
+.bg-gray-6 { background-color: var(--gray-6); }
+.bg-gray-7 { background-color: var(--gray-7); }
+
+// 严格的交互状态系统 - 每个交互元素都必须遵循
+.interactive-element {
+  transition: all var(--transition-duration-base) var(--transition-timing-function);
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--box-shadow-md);
+  }
+  
+  &:active {
+    transform: translateY(0);
+    box-shadow: var(--box-shadow-sm);
+  }
+  
+  &:focus {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 2px;
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// 卡片系统 - 严格控制信息容器的视觉表现
+.card {
+  background: var(--card-background);
+  border-radius: var(--border-radius-lg);
+  box-shadow: var(--box-shadow-sm);
+  padding: var(--spacing-lg);
+  transition: all var(--transition-duration-base) var(--transition-timing-function);
+  
+  &:hover {
+    box-shadow: var(--box-shadow-md);
+  }
+  
+  &.card-hover-lift {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--box-shadow-lg);
+    }
+  }
+  
+  &.card-interactive {
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--box-shadow-md);
+    }
+    
+    &:active {
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-sm);
+    }
+  }
+}
+
+// 按钮系统 - 严格控制操作元素的视觉表现
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--spacing-sm) var(--spacing-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
+  border-radius: var(--border-radius-md);
+  border: var(--border-width) var(--border-style) transparent;
+  cursor: pointer;
+  transition: all var(--transition-duration-base) var(--transition-timing-function);
+  outline: none;
+  text-decoration: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  user-select: none;
+  gap: var(--spacing-xs);
+  
+  &.btn-sm {
+    padding: var(--spacing-xs) var(--spacing-sm);
+    font-size: var(--font-size-sm);
+    border-radius: var(--border-radius-sm);
+  }
+  
+  &.btn-lg {
+    padding: var(--spacing-base) var(--spacing-lg);
+    font-size: var(--font-size-lg);
+    border-radius: var(--border-radius-lg);
+  }
+  
+  &.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    
+    &:hover:not(:disabled) {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+      box-shadow: var(--box-shadow-md);
+    }
+    
+    &:active:not(:disabled) {
+      background-color: var(--primary-dark);
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-sm);
+    }
+    
+    &:focus:not(:disabled) {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  }
+  
+  &.btn-secondary {
+    background-color: var(--white);
+    color: var(--primary-color);
+    border: var(--border-width) var(--border-style) var(--primary-color);
+    
+    &:hover:not(:disabled) {
+      background-color: var(--primary-surface);
+      transform: translateY(-2px);
+      box-shadow: var(--box-shadow-md);
+    }
+    
+    &:active:not(:disabled) {
+      background-color: var(--primary-surface);
+      transform: translateY(0);
+      box-shadow: var(--box-shadow-sm);
+    }
+    
+    &:focus:not(:disabled) {
+      outline: 2px solid var(--primary-color);
+      outline-offset: 2px;
+    }
+  }
+  
+  &.btn-ghost {
+    background-color: transparent;
+    color: var(--primary-color);
+    
+    &:hover:not(:disabled) {
+      background-color: var(--primary-surface);
+    }
+    
+    &:active:not(:disabled) {
+      background-color: var(--gray-6);
+    }
+  }
+  
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+// 表单元素系统 - 严格控制输入元素的视觉表现
+.form-control {
+  width: 100%;
+  padding: var(--spacing-sm) var(--spacing-base);
+  font-size: var(--font-size-base);
+  font-family: var(--font-family);
+  border: var(--border-width) var(--border-style) var(--border-color);
+  border-radius: var(--border-radius-md);
+  background-color: var(--white);
+  transition: all var(--transition-duration-base) var(--transition-timing-function);
+  
+  &:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 107, 74, 0.2);
+  }
+  
+  &:disabled {
+    background-color: var(--gray-6);
+    cursor: not-allowed;
+  }
+  
+  &.form-control-error {
+    border-color: var(--error-color);
+    
+    &:focus {
+      box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.2);
+    }
+  }
+}
+
+// 加载动画系统 - 严格控制等待状态的视觉表现
+.loading-spinner {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(255, 107, 74, 0.3);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  
+  &.loading-spinner-sm {
+    width: 16px;
+    height: 16px;
+    border-width: 2px;
+  }
+  
+  &.loading-spinner-lg {
+    width: 32px;
+    height: 32px;
+    border-width: 4px;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// 进度条系统 - 严格控制进度状态的视觉表现
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background-color: var(--gray-6);
+  border-radius: var(--border-radius-full);
+  overflow: hidden;
+  
+  .progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: var(--border-radius-full);
+    transition: width var(--transition-duration-base) var(--transition-timing-function);
+  }
+}
+
+// 工具类系统 - 严格控制布局和间距
+.w-full { width: 100%; }
+.h-full { height: 100%; }
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.items-center { align-items: center; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.gap-xs { gap: var(--spacing-xs); }
+.gap-sm { gap: var(--spacing-sm); }
+.gap-base { gap: var(--spacing-base); }
+.gap-lg { gap: var(--spacing-lg); }
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.m-0 { margin: 0; }
+.mx-0 { margin-left: 0; margin-right: 0; }
+.my-0 { margin-top: 0; margin-bottom: 0; }
+.mt-0 { margin-top: 0; }
+.mr-0 { margin-right: 0; }
+.mb-0 { margin-bottom: 0; }
+.ml-0 { margin-left: 0; }
+
+.p-0 { padding: 0; }
+.px-0 { padding-left: 0; padding-right: 0; }
+.py-0 { padding-top: 0; padding-bottom: 0; }
+.pt-0 { padding-top: 0; }
+.pr-0 { padding-right: 0; }
+.pb-0 { padding-bottom: 0; }
+.pl-0 { padding-left: 0; }
+
+// 响应式工具类
+@media (max-width: 768px) {
+  .hidden-sm { display: none !important; }
+  .flex-col-sm { flex-direction: column; }
+  .text-center-sm { text-align: center; }
+}

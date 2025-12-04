@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>测试页面</title>
+</head>
+<body>
+    <h1>前端服务正常运行</h1>
+    <p>如果您能看到这个页面，说明前端服务已经正常启动。</p>
+</body>
+</html>
+```
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>天平抽签助手 - 功能展示</title>
+    <meta name="description" content="天平抽签助手功能展示 - 详细介绍应用的各项功能和特性">
+    <meta name="keywords" content="抽签,天平抽签,功能展示,特性介绍">
+    
+    <style>
+        :root {
+            --primary-color: #FF6B4A;
+            --secondary-color: #4A90E2;
+            --accent-color: #52c41a;
+            --text-dark: #333;
+            --text-light: #666;
+            --bg-light: #f8f9fa;
+            --white: #ffffff;
+            --border: #e1e5e9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+        
+        .brand {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--white);
+        }
+        
+        .brand-dot {
+            color: var(--white);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+        
+        .section {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .section-title {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--bg-light);
+            display: flex;
+            align-items: center;
+        }
+        
+        .section-title i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .feature-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .feature-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+        }
+        
+        .feature-card h3 {
+            color: var(--primary-color);
+            margin: 0 0 1rem 0;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feature-card h3 i {
+            margin-right: 10px;
+            font-size: 1.5rem;
+        }
+        
+        .pages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .page-card {
+            background: var(--bg-light);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            border: 1px solid var(--border);
+        }
+        
+        .page-card:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .page-card h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .page-card h4 i {
+            margin-right: 8px;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .tech-item {
+            background: var(--bg-light);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tech-item i {
+            margin-right: 5px;
+            color: var(--primary-color);
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            margin: 10px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(255, 107, 74, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #ff5a33;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 74, 0.4);
+        }
+        
+        .btn-secondary {
+            background-color: var(--secondary-color);
+            box-shadow: 0 4px 15px rgba(74, 144, 226, 0.3);
+        }
+        
+        .btn-secondary:hover {
+            background-color: #3a7bc8;
+            box-shadow: 0 6px 20px rgba(74, 144, 226, 0.4);
+        }
+        
+        .btn-success {
+            background-color: var(--accent-color);
+            box-shadow: 0 4px 15px rgba(82, 196, 26, 0.3);
+        }
+        
+        .btn-success:hover {
+            background-color: #49b317;
+            box-shadow: 0 6px 20px rgba(82, 196, 26, 0.4);
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 3rem;
+            background: linear-gradient(135deg, var(--secondary-color), #6bb6ff);
+            border-radius: 12px;
+            color: var(--white);
+            margin: 2rem 0;
+        }
+        
+        .cta-section h2 {
+            margin-top: 0;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-light);
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 1rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section {
+                padding: 1.5rem;
+            }
+            
+            .brand {
+                position: static;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="brand">天平抽签<span class="brand-dot">助手</span></div>
+            <div class="hero">
+                <h1>功能展示</h1>
+                <p>全面了解天平抽签助手的各项功能和特性</p>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-star"></i> 核心功能</h2>
+            <div class="features">
+                <div class="feature-card">
+                    <h3><i class="fas fa-dice"></i> 公平抽签</h3>
+                    <p>基于密码学安全的随机数生成算法，确保每次抽签的公平性和不可预测性。所有抽签过程都经过精心设计，保证结果的随机性。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><i class="fas fa-shield-alt"></i> 安全保障</h3>
+                    <p>采用水印防伪技术和数据加密存储，保障抽签结果的真实性和不可篡改性。所有数据传输都经过加密处理，确保用户信息安全。</p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3><i class="fas fa-sync-alt"></i> 多端同步</h3>
+                    <p>支持Web端和微信小程序，数据云端同步，随时随地进行抽签决策。一次操作，多端同步，方便用户在不同设备间无缝切换。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-columns"></i> 应用页面</h2>
+            <div class="pages-grid">
+                <div class="page-card">
+                    <h4><i class="fas fa-home"></i> 首页</h4>
+                    <p>应用入口和功能导航，提供快速访问各种抽签功能的入口。</p>
+                </div>
+                <div class="page-card">
+                    <h4><i class="fas fa-sign-in-alt"></i> 登录页</h4>
+                    <p>用户身份验证，支持微信一键登录，保护用户隐私和数据安全。</p>
+                </div>
+                <div class="page-card">
+                    <h4><i class="fas fa-cog"></i> 设置页</h4>
+                    <p>抽签参数配置，用户可以自定义抽签规则、参与人员等参数。</p>
+                </div>
+                <div class="page-card">
+                    <h4><i class="fas fa-play-circle"></i> 处理页</h4>
+                    <p>抽签执行过程，可视化展示抽签过程，增强用户参与感和信任度。</p>
+                </div>
+                <div class="page-card">
+                    <h4><i class="fas fa-trophy"></i> 结果页</h4>
+                    <p>抽签结果展示，清晰展示抽签结果，并提供结果验证和分享功能。</p>
+                </div>
+                <div class="page-card">
+                    <h4><i class="fas fa-history"></i> 历史记录页</h4>
+                    <p>查看历史抽签记录，方便用户追溯和管理之前的抽签活动。</p>
+                </div>
+                <div class="page-card">
+                    <h4><i class="fas fa-user"></i> 个人中心页</h4>
+                    <p>用户信息管理，包括个人资料、偏好设置和账户安全设置。</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-code"></i> 技术栈</h2>
+            <div class="tech-stack">
+                <div class="tech-item"><i class="fab fa-vuejs"></i> Vue 3</div>
+                <div class="tech-item"><i class="fab fa-js"></i> Vite</div>
+                <div class="tech-item"><i class="fas fa-layer-group"></i> Element Plus</div>
+                <div class="tech-item"><i class="fab fa-node-js"></i> Node.js</div>
+                <div class="tech-item"><i class="fas fa-server"></i> Express</div>
+                <div class="tech-item"><i class="fas fa-database"></i> 腾讯云开发</div>
+                <div class="tech-item"><i class="fab fa-docker"></i> Docker</div>
+                <div class="tech-item"><i class="fas fa-network-wired"></i> Nginx</div>
+            </div>
+        </div>
+        
+        <div class="cta-section">
+            <h2>开始体验天平抽签助手</h2>
+            <p>专业、公平、透明的在线抽签工具</p>
+            <a href="/" class="btn btn-success"><i class="fas fa-rocket"></i> 立即体验</a>
+            <a href="overview.html" class="btn"><i class="fas fa-info-circle"></i> 项目概览</a>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 天平抽签助手. 保留所有权利.</p>
+            <p>专业、公平、透明的在线抽签工具</p>
+            <p>
+                <a href="/" class="btn btn-secondary"><i class="fas fa-home"></i> 返回首页</a>
+                <a href="error.html" class="btn btn-secondary"><i class="fas fa-exclamation-triangle"></i> 错误页面示例</a>
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,13 @@
+[
+  {
+    "_id": "mf196agramwrc53j36",
+    "openid": "dev_user",
+    "nickname": "开发者用户",
+    "avatar": "https://via.placeholder.com/100x100.png?text=Dev",
+    "gender": 0,
+    "createdAt": "2025-09-01T15:07:01.371Z",
+    "updatedAt": "2025-09-01T15:07:01.371Z",
+    "lastLoginAt": "2025-09-01T15:07:01.371Z",
+    "isActive": true
+  }
+]

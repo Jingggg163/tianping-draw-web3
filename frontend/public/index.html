@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="天平抽签助手 - 专业的在线抽签工具，帮助您进行公平公正的决策">
+    <meta name="keywords" content="抽签,天平抽签,在线抽签,随机抽签,决策工具">
+    <title>天平抽签助手 - 专业的在线抽签工具</title>
+    
+    <!-- preload关键资源 -->
+    <link rel="preload" href="/src/main.js" as="script">
+    
+    <!-- 针对移动设备优化 -->
+    <meta name="theme-color" content="#FF6B4A">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    
+    <!-- Windows Phone -->
+    <meta name="msapplication-TileColor" content="#FF6B4A">
+    
+    <!-- 社交媒体分享优化 -->
+    <meta property="og:title" content="天平抽签助手">
+    <meta property="og:description" content="天平抽签助手 - 专业的在线抽签工具，帮助您进行公平公正的决策">
+    <meta property="og:image" content="/logo.png">
+    <meta property="og:url" content="https://tianping-draw.com">
+    <meta property="og:type" content="website">
+    
+    <style>
+      /* 加载动画样式 */
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #fff;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease-out;
+      }
+      
+      .spinner {
+        width: 50px;
+        height: 50px;
+        border: 5px solid rgba(255, 107, 74, 0.3);
+        border-top: 5px solid #FF6B4A;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-bottom: 20px;
+      }
+      
+      .loading-text {
+        color: #FF6B4A;
+        font-size: 18px;
+        font-weight: 500;
+      }
+      
+      @keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+      
+      /* 品牌标识样式 */
+      .brand {
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        font-size: 24px;
+        font-weight: bold;
+        color: #FF6B4A;
+      }
+      
+      .brand-dot {
+        color: #FF6B4A;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 品牌标识 -->
+    <div class="brand">天平抽签<span class="brand-dot">助手</span></div>
+    
+    <!-- 加载指示器 -->
+    <div id="loading">
+      <div class="spinner"></div>
+      <div class="loading-text">正在加载应用...</div>
+    </div>
+    
+    <!-- Vue应用挂载点 -->
+    <div id="app"></div>
+    
+    <script>
+      // 页面加载完成后隐藏加载指示器
+      window.addEventListener('load', function() {
+        setTimeout(function() {
+          const loading = document.getElementById('loading');
+          if (loading) {
+            loading.style.opacity = '0';
+            setTimeout(() => {
+              loading.style.display = 'none';
+            }, 500);
+          }
+        }, 500);
+      });
+      
+      // 如果应用加载时间过长，也隐藏加载指示器
+      setTimeout(function() {
+        const loading = document.getElementById('loading');
+        if (loading && loading.style.display !== 'none') {
+          loading.style.opacity = '0';
+          setTimeout(() => {
+            loading.style.display = 'none';
+          }, 500);
+        }
+      }, 5000);
+    </script>
+    
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
